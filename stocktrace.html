@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StockTrace · Alizea Arif · MIT Media Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio of Alizea Bakhtawar Arif for the MIT Media Lab: multisensory AI, speech and language technology, and sensing that makes hidden problems visible.">
+<meta property="og:title" content="StockTrace · Alizea Arif">
+<meta property="og:description" content="Portfolio of Alizea Bakhtawar Arif for the MIT Media Lab: multisensory AI, speech and language technology, and sensing that makes hidden problems visible.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151B27'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i>AA</i>Alizea Arif</a>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="stocktrace.html" aria-current="page">StockTrace</a>
+      <a href="about.html">About</a>
+      <a class="ext" href="https://github.com/Alizea2?tab=repositories">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="page-hero">
+  <div class="eyebrow">Industry · Founder, 2026 to present · Launching December 2026</div>
+  <h1 style="font-size:clamp(2rem,4.6vw,3.2rem)">StockTrace</h1>
+  <p>Tracing every unit from factory to customer, for manufacturers in Pakistan. A multi-company platform that gives every manufactured unit its own QR identity and follows it from production through distributors to the final sale, warranty claim and repair. Designed, built and run as a subscription business.</p>
+</section>
+
+<div class="ledger" style="margin-top:28px">
+  <div><b>1st</b><span>customer signed before launch: a large Pakistani appliance manufacturer and exporter</span></div>
+  <div><b class="num">5</b><span>kinds of users, with strict data isolation between companies</span></div>
+  <div><b class="num">3</b><span>platforms: web, iOS and Android</span></div>
+  <div><b class="num">~200</b><span>items in the test plan, plus end-to-end API tests</span></div>
+</div>
+
+<section class="chapter" style="padding-top:56px">
+  <div class="chapter-head"><span class="idx">01</span><h2>The problem</h2><p>For a manufacturer of water pumps or electrical goods, the supply chain goes dark after dispatch.</p></div>
+  <div class="approach">
+    <div><h3>Stock disappears into distributors</h3><p>The company cannot see which distributor still holds which units, or how long they have been sitting there. Stock moves on paper and WhatsApp.</p></div>
+    <div><h3>Warranties rest on paper cards</h3><p>Cards get lost, and it is hard to check whether a unit was really sold, or when.</p></div>
+    <div><h3>Incentives are worked out by hand</h3><p>Distributor incentives are calculated manually, so they are hard to verify.</p></div>
+    <div><h3>Complaint patterns go unseen</h3><p>Nobody can see complaints by product, region or batch. The data needed to run the business is produced every day, but nobody records it.</p></div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="idx">02</span><h2>What I built</h2><p>StockTrace turns every physical unit into a row of reliable data, and every action on it into an event.</p></div>
+
+  <figure>
+    <div class="scroll">
+      <ol class="lifecycle">
+        <li><b>Produced</b><span>batch becomes stock</span></li>
+        <li><b>Dispatched</b><span>scannable slip</span></li>
+        <li><b>Received</b><span>missing or damaged reported</span></li>
+        <li class="key"><b>Sold</b><span>customer number starts warranty</span></li>
+        <li><b>Claimed</b><span>complaint assigned to an agent</span></li>
+        <li><b>Repaired</b><span>complaint solved</span></li>
+      </ol>
+    </div>
+    <figcaption>The chain of custody for one unit. Each step is a structured, timestamped event recorded by the person doing the work, for example <span class="code">HEW-2026-000418</span>.</figcaption>
+  </figure>
+
+
+  <div class="shot-pair">
+    <figure class="shot-wide"><img src="img/st-stickers.jpg" alt="Generate QR screen showing 60 unit stickers ready to print, each with its own code, product, model and manufacturing date" loading="lazy" width="1400" height="758"><figcaption>Production: each batch becomes a sheet of unique QR stickers, one per unit, and the units enter inventory.</figcaption></figure>
+    <figure class="shot-wide"><img src="img/st-dispatch.jpg" alt="Send for delivery screen: an employee chooses the distributor, scans four units and confirms the dispatch" loading="lazy" width="1400" height="758"><figcaption>Dispatch: an employee picks the distributor and scans every unit going to them. Confirming creates a dispatch with its own QR code.</figcaption></figure>
+  </div>
+  <ul class="shots four" aria-label="StockTrace mobile screens">
+    <li><img src="img/st-shipments.jpg" alt="Distributor app: Shipments screen to scan the dispatch slip when a shipment arrives, with one shipment of 34 units in transit" loading="lazy" width="585" height="1120"><b>Receive</b><span>the distributor scans the dispatch slip on arrival</span></li>
+    <li><img src="img/st-sell.jpg" alt="Distributor app: Scan a sale screen showing a scanned water pump, its 12-month warranty starting today and the customer's phone number" loading="lazy" width="585" height="1120"><b>Sell</b><span>one scan marks the unit sold and starts the warranty</span></li>
+    <li><img src="img/st-complaint.jpg" alt="Complaint agent app: an assigned in-warranty complaint about a water pump that will not start, with a Mark as solved button" loading="lazy" width="585" height="1120"><b>Repair</b><span>a field agent works an assigned complaint</span></li>
+    <li><img src="img/st-genuine.jpg" alt="Screen shown when a customer scans a sticker: Genuine product, made by the manufacturer, with code, product, model and warranty" loading="lazy" width="585" height="1120"><b>Verify</b><span>a customer's scan confirms the product is genuine</span></li>
+  </ul>
+  <p class="code">Screens from the working app, using a demo company and demo data.</p>
+  <div class="finding">
+    <div class="prose">
+      <span class="tag">Unit-level identity</span>
+      <h3>Every unit has its own QR code</h3>
+      <p>Each unit gets a unique code and QR sticker with company-specific code letters. The QR holds an internal key, not a public link.</p>
+      <p>A complaint office can find a unit's warranty with the customer's phone number alone, even when the sticker is gone.</p>
+    </div>
+    <div class="prose">
+      <span class="tag">A consistent state machine</span>
+      <h3>The totals always add up</h3>
+      <p>Every unit is in exactly one state at a time, so the counts always reconcile with production:</p>
+      <p class="invariant num">in stock + in transit + with distributor + sold + lost = units produced</p>
+    </div>
+  </div>
+
+  <div class="finding">
+    <div class="prose">
+      <span class="tag">Five roles, one source of truth</span>
+      <h3>Each user sees only their slice</h3>
+      <p>Owners, employees with page-level permissions, distributors, complaint offices and field agents all work on the same data. Each sees only what their role allows, and every company's data is kept separate.</p>
+    </div>
+    <div class="prose">
+      <span class="tag">Business layer</span>
+      <h3>Run as a subscription business</h3>
+      <p>Subscription plans built from features, automatic monthly invoicing, online payments through Safepay confirmed directly with the payment provider, and an operator portal for approvals, sticker orders, finance and system health.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="idx">03</span><h2>The data lens</h2><p>StockTrace is designed first as a data collection system: clean, structured data captured right where the work happens.</p></div>
+  <table>
+    <thead><tr><th>Question the data answers</th><th>What is measured</th></tr></thead>
+    <tbody>
+      <tr><td>How long does stock sit?</td><td>Time-to-sell by distributor, product and province</td></tr>
+      <tr><td>Who is overstocked?</td><td>Sell-through and stock ageing by distributor and product</td></tr>
+      <tr><td>Where is demand?</td><td>Sales by province, district and tehsil, using Pakistan's full administrative boundaries</td></tr>
+      <tr><td>Are incentives fair and traceable?</td><td>Per-unit, per-province rates; each sale keeps the rate it earned at the time, so financial history is never rewritten</td></tr>
+      <tr><td>Is there a quality problem?</td><td>Complaint rates by model, batch and age, and time to resolution</td></tr>
+    </tbody>
+  </table>
+  <figure class="shot-wide">
+    <img src="img/st-dashboard.jpg" alt="Owner dashboard: units made 150, in stock 86, in transit 30, with distributors 25, sold 9; a chart of units made and sold by month; a donut of where every unit is now; and units sold by province" loading="lazy" width="1600" height="1556">
+    <figcaption>The owner dashboard in the working app, with demo data. Because every unit is in exactly one state, the counts reconcile: 86 in stock + 30 in transit + 25 with distributors + 9 sold = 150 made.</figcaption>
+  </figure>
+  <div class="two">
+    <div class="limits">
+      <div class="eyebrow">Data integrity built in</div>
+      <p>Every change is written to an audit log. Undoing an action requires a reason. Receipt problems are kept as their own records, and sticker reprints are counted. The result is data an analyst can trust.</p>
+    </div>
+    <div class="limits">
+      <div class="eyebrow">Live in the owner dashboard</div>
+      <p>Units made versus sold, where every unit is now, sales by province, top distributors, incentive trends and complaint resolution.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="idx">04</span><h2>Where the modelling comes next</h2><p>The dataset is built to support these models once real usage data arrives.</p></div>
+  <div class="next" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <article><h3>Demand forecasting</h3><p>Per distributor and region, to plan production and dispatch.</p></article>
+    <article><h3>Anomaly detection</h3><p>Sales registered in bursts, impossible movements between places, or one phone number behind many warranty claims.</p></article>
+    <article><h3>Warranty claim prediction</h3><p>From model, batch, region and time since sale, to set warranty reserves and catch defective batches early.</p></article>
+    <article><h3>Distributor health scoring</h3><p>Combining sell-through, stock ageing and order behaviour.</p></article>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="idx">05</span><h2>Engineering and my role</h2></div>
+  <div class="two">
+    <dl class="facts" style="margin:0">
+      <div><dt>Web</dt><dd>Next.js and TypeScript, with a typed API used by both the web and mobile apps</dd></div>
+      <div><dt>Mobile</dt><dd>Expo / React Native for iOS and Android: camera QR scanning, push notifications, and a scan queue that processes scans in order so fast scanning never loses a unit</dd></div>
+      <div><dt>Data</dt><dd>PostgreSQL on Supabase, Drizzle ORM, versioned migrations and row-level security</dd></div>
+      <div><dt>Security</dt><dd>Two-step login by emailed code, sessions tied to each device, permissions checked on the server</dd></div>
+      <div><dt>Quality</dt><dd>A test plan of about 200 items, end-to-end API tests of each feature, and a line-by-line review of the iOS app against App Store standards</dd></div>
+    </dl>
+    <div class="prose">
+      <p>I designed and led StockTrace from start to finish.</p>
+      <p><b>Product.</b> I defined the business rules, the data model and how the business makes money.</p>
+      <p><b>Building.</b> I built the web dashboard and the iOS and Android apps.</p>
+      <p><b>Operations.</b> I set up the operator side to run StockTrace as a real subscription business. It launches in December 2026 with its first customer already signed: a large home-appliance manufacturer and exporter in Pakistan, established in 1991, ISO 9001 certified and selling in the USA, Africa, the Middle East and South-East Asia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="idx">06</span><h2>Why it matters to me</h2></div>
+  <p class="thread">StockTrace is about making something invisible visible: the journey of a product after it leaves the factory, shown to everyone who handles it.</p>
+  <div class="prose">
+    <p class="muted">It means designing a system where clean, trustworthy, analysable data comes naturally from people's everyday work. The next layer is AI. At the Media Lab I want to build systems that read the records people already keep, in voice notes, photos and chat messages, and turn them into decisions: forecasting demand, spotting fraud and catching faulty batches before they reach customers.</p>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Pages"><a href="projects.html"><span>← Previous</span><b>Projects</b></a><a href="about.html" style="text-align:right"><span>Next →</span><b>About</b></a></nav>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>© 2026 Alizea Bakhtawar Arif · Islamabad, Pakistan</div>
+    <div><a href="https://github.com/Alizea2?tab=repositories">github.com/Alizea2</a> · <span>alizeaarif04@gmail.com</span></div>
+  </div>
+</footer>
+</body>
+</html>

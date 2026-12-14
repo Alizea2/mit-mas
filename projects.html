@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects · Alizea Arif · MIT Media Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio of Alizea Bakhtawar Arif for the MIT Media Lab: multisensory AI, speech and language technology, and sensing that makes hidden problems visible.">
+<meta property="og:title" content="Projects · Alizea Arif">
+<meta property="og:description" content="Portfolio of Alizea Bakhtawar Arif for the MIT Media Lab: multisensory AI, speech and language technology, and sensing that makes hidden problems visible.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151B27'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i>AA</i>Alizea Arif</a>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="stocktrace.html">StockTrace</a>
+      <a href="about.html">About</a>
+      <a class="ext" href="https://github.com/Alizea2?tab=repositories">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="page-hero">
+  <div class="eyebrow">Projects</div>
+  <h1 style="font-size:clamp(2rem,4.6vw,3.2rem)">Projects</h1>
+  <p>Five projects written up in detail, then every public repository on my GitHub, grouped by field.</p>
+  <div class="cta"><a class="btn" href="#data">Write-ups</a><a class="btn" href="#all">All 18 projects</a></div>
+</section>
+<section class="chapter" id="data">
+  <div class="chapter-head"><span class="idx">01</span><h2>Write-ups</h2><p>Coursework where the results are numbers that can be checked, and where the more interesting part is often what went wrong.</p></div>
+
+
+  <div class="finding" id="evolving">
+    <div class="prose">
+      <span class="tag">Artificial Intelligence · Evolving creatures</span>
+      <h3>Seven ways to reward a climber</h3>
+      <p>Virtual creatures evolved in the PyBullet physics engine to climb a generated mountain with a 5 m peak. A genome encodes each creature's linked body parts, joints and motors, which pulse or follow a sine wave; the genome is written out as a URDF robot and simulated. A genetic algorithm with crossover, mutation, growth, shrinkage and elitism evolves the population, with evaluation spread across processor cores.</p>
+      <p>Most of my effort went into the fitness function, the rule that decides who breeds. I rewrote it seven times, about 1,000 iterations per round. Rewarding speed and direction made progress uneven, and punishing stillness removed idle creatures completely. The best creature reached 3.67 m, 73% of the summit, while staying within a limit on body complexity. No creature reached the peak.</p>
+      <p class="code">Python · PyBullet · NumPy · multiprocessing · matplotlib</p>
+    </div>
+    <figure>
+      <table>
+        <thead><tr><th>Round</th><th>What I rewarded</th><th>What happened</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Height near the centre; penalty above 12 links</td><td>A first climbing baseline</td></tr>
+          <tr><td>2</td><td>Moving toward the centre, and speed</td><td>Height rose; direction stayed inconsistent</td></tr>
+          <tr><td>3</td><td>Height first, a peak bonus, 3 to 15 links</td><td>Steady climbing, little sideways drift</td></tr>
+          <tr><td>4</td><td>A severe penalty for standing still</td><td>No still creatures left</td></tr>
+          <tr><td>5–6</td><td>Starting 8 m out and heading inward</td><td>Creatures closed in on the centre</td></tr>
+          <tr><td>7</td><td>Altitude zones, with the centre as a bonus</td><td>Best height 3.67 m of 5.0 m</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Seven versions of the fitness function. Changing what is rewarded changed how the whole population moved.</figcaption>
+    </figure>
+  </div>
+
+  <div class="finding" id="fake-news">
+    <div class="prose">
+      <span class="tag">NLP · Fake news detection</span>
+      <h3>A simple model won, and the baseline matters</h3>
+      <p>I classified 23,159 FakeNewsNet headlines as real or fake, comparing logistic regression and multinomial Naive Bayes on TF-IDF features (5,000 unigrams and bigrams) with an LSTM on padded word sequences, using a stratified 80/20 split.</p>
+      <p>Logistic regression was best at <b class="num">84.6%</b> accuracy (95% interval 83.5% to 85.6%). Naive Bayes was within half a point and cheaper to train. The LSTM had the highest precision but the lowest accuracy: 10-word headlines gave it little sequence to learn from.</p>
+      <p><b>Looking back.</b> About 75% of headlines are real, so always answering "real" already scores around 75%. The F1 of 0.90 I reported was for the real class; recall on the fake class, or macro F1, is the more honest measure. I now put the majority-class baseline on every chart, as here.</p>
+      <p class="code">Python · NLTK · scikit-learn · TensorFlow/Keras — <a href="https://github.com/Alizea2/Fake-News-Detection">Fake-News-Detection</a></p>
+    </div>
+    <figure>
+      <svg class="chart" viewBox="0 0 470 200" role="img" aria-label="Test accuracy with 95% intervals: logistic regression 84.6 percent (83.5 to 85.6), Naive Bayes 84.1 (83.0 to 85.1), LSTM 79.4 (78.2 to 80.5). Majority-class baseline 75.2 percent.">
+        <g transform="translate(150,14)"><line class="grid" x1="0.0" y1="0" x2="0.0" y2="118"/><text x="0.0" y="142" text-anchor="middle">0%</text><line class="grid" x1="70.0" y1="0" x2="70.0" y2="118"/><text x="70.0" y="142" text-anchor="middle">25%</text><line class="grid" x1="140.0" y1="0" x2="140.0" y2="118"/><text x="140.0" y="142" text-anchor="middle">50%</text><line class="grid" x1="210.0" y1="0" x2="210.0" y2="118"/><text x="210.0" y="142" text-anchor="middle">75%</text><line class="grid" x1="280.0" y1="0" x2="280.0" y2="118"/><text x="280.0" y="142" text-anchor="middle">100%</text><text x="140.0" y="156" text-anchor="middle">test accuracy, 4,632 headlines · line = 95% interval</text><rect x="206.9" y="-6" width="7" height="130" style="fill:var(--mark-soft)"/><line class="ref" x1="210.5" y1="-6" x2="210.5" y2="124"/><rect class="bar win" x="0" y="8" width="236.9" height="26"/><line class="whisk" x1="233.8" y1="21" x2="239.7" y2="21"/><line class="whisk" x1="233.8" y1="15" x2="233.8" y2="27"/><line class="whisk" x1="239.7" y1="15" x2="239.7" y2="27"/><text class="val" x="246.7" y="25">84.6%</text><rect class="bar " x="0" y="46" width="235.5" height="26"/><line class="whisk" x1="232.4" y1="59" x2="238.3" y2="59"/><line class="whisk" x1="232.4" y1="53" x2="232.4" y2="65"/><line class="whisk" x1="238.3" y1="53" x2="238.3" y2="65"/><text class="val" x="245.3" y="63">84.1%</text><rect class="bar " x="0" y="84" width="222.3" height="26"/><line class="whisk" x1="219.0" y1="97" x2="225.4" y2="97"/><line class="whisk" x1="219.0" y1="91" x2="219.0" y2="103"/><line class="whisk" x1="225.4" y1="91" x2="225.4" y2="103"/><text class="val" x="232.4" y="101">79.4%</text></g><text class="reftxt" x="356" y="10" text-anchor="end" style="font-size:10.5px">always "real" ≈ 75%</text><text class="lbl" x="142" y="35" text-anchor="end">Logistic regression</text><text class="lbl" x="142" y="73" text-anchor="end">Naive Bayes</text><text class="lbl" x="142" y="111" text-anchor="end">LSTM</text>
+      </svg>
+      <figcaption>The amber line is a model that always predicts the majority class. The useful gain is the distance from that line, about 10 points.</figcaption>
+    </figure>
+  </div>
+
+  <div class="finding" id="speech">
+    <div class="prose">
+      <span class="tag">Signal processing · Speech recognition</span>
+      <h3>Accuracy depends on the language</h3>
+      <p>An offline speech recogniser for airport phrases in English, Spanish and Italian, built on Vosk. Each recording is converted to mono, DC-offset corrected, peak and RMS normalised and low-pass filtered before transcription, then scored by word error rate on 15 test recordings.</p>
+      <p>All three languages met their targets, but error rate nearly doubled from English to Spanish. Speech models work best on the languages they were trained on most, which is why Urdu and Punjabi speakers are poorly served today.</p>
+      <p class="code">Python · Vosk · jiwer — <a href="https://github.com/Alizea2/ISP-Airport-Speech-Recognition">ISP-Airport-Speech-Recognition</a></p>
+    </div>
+    <figure>
+      <svg class="chart" viewBox="0 0 460 190" role="img" aria-label="Average word error rate: English 11.4 percent against a 25 percent target, Italian 15.7 against 35, Spanish 19.5 against 35.">
+        <g transform="translate(110,14)">
+          <line class="grid" x1="0" y1="0" x2="0" y2="124"/><line class="grid" x1="70" y1="0" x2="70" y2="124"/><line class="grid" x1="140" y1="0" x2="140" y2="124"/><line class="grid" x1="210" y1="0" x2="210" y2="124"/><line class="grid" x1="280" y1="0" x2="280" y2="124"/>
+          <text x="0" y="142" text-anchor="middle">0%</text><text x="70" y="142" text-anchor="middle">10%</text><text x="140" y="142" text-anchor="middle">20%</text><text x="210" y="142" text-anchor="middle">30%</text><text x="280" y="142" text-anchor="middle">40%</text>
+          <text x="140" y="162" text-anchor="middle">word error rate (lower is better) · amber = target</text>
+          <rect class="bar win" x="0" y="8" width="80" height="24"/><text class="val" x="86" y="25">11.4%</text><line class="tick" x1="175" y1="4" x2="175" y2="36"/>
+          <rect class="bar" x="0" y="48" width="110" height="24"/><text class="val" x="116" y="65">15.7%</text><line class="tick" x1="245" y1="44" x2="245" y2="76"/>
+          <rect class="bar" x="0" y="88" width="136.6" height="24"/><text class="val" x="143" y="105">19.5%</text><line class="tick" x1="245" y1="84" x2="245" y2="116"/>
+        </g>
+        <text class="lbl" x="102" y="40" text-anchor="end">English</text>
+        <text class="lbl" x="102" y="80" text-anchor="end">Italian</text>
+        <text class="lbl" x="102" y="120" text-anchor="end">Spanish</text>
+      </svg>
+      <figcaption>Average word error rate on 5 test recordings per language. Targets were under 25% for English and under 35% for Spanish and Italian.</figcaption>
+    </figure>
+  </div>
+
+  <div class="finding" id="compression">
+    <div class="prose">
+      <span class="tag">Signal processing · Lossless compression</span>
+      <h3>A codec that made one file 39 times larger, and why</h3>
+      <p>A lossless audio codec written from scratch: fixed linear predictors of order 0 to 4, ZigZag mapping and Rice coding into a custom file format, with bit-level I/O and byte-for-byte verification. The encoder computes the exact bit cost of every predictor order and keeps the cheapest.</p>
+      <p>On a quiet, smooth recording it saved <b class="num">29.5%</b>. On a loud, noisy one the output grew to almost <b>39 times</b> the original, because neighbouring samples differed by about 7,000 and a small Rice parameter turns large residuals into hundreds of unary bits. Both files still decoded exactly. The lesson is about fitting a parameter to the distribution of the data: K around 12 would have suited the second file.</p>
+      <p class="code">Python · NumPy — <a href="https://github.com/Alizea2/ISP-Lossless-Audio-Compression">ISP-Lossless-Audio-Compression</a></p>
+    </div>
+    <figure>
+      <table class="num">
+        <thead><tr><th>File</th><th class="r">Neighbour gap</th><th class="r">Best order</th><th class="r">Size change, K = 4</th></tr></thead>
+        <tbody>
+          <tr><td>Sound 1 (quiet, smooth)</td><td class="r">≈ 70</td><td class="r">2</td><td class="r">−29.5%</td></tr>
+          <tr><td>Sound 2 (loud, noisy)</td><td class="r">≈ 7,000</td><td class="r">0</td><td class="r">+3,779%</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Average difference between neighbouring 16-bit samples, the predictor order the encoder chose, and the change in file size. Both files decoded byte for byte.</figcaption>
+    </figure>
+  </div>
+
+  <div class="finding" id="spotify">
+    <div class="prose">
+      <span class="tag">Databases · Spotify Database Explorer</span>
+      <h3>114,000 tracks in a normalised schema</h3>
+      <p>I started with a written critique of the dataset: its quality, documentation and licensing, which is CC0 on Kaggle but derived from Spotify's API under stricter terms. I set eight research questions before any design work, each needing joins, CTEs or window functions.</p>
+      <p>The data went into an 8-table MySQL schema with foreign-key rules, and a Node.js web app runs the analysis through a read-only, least-privilege database user. Queries include Z-score outliers within each genre, multi-dimensional outlier tracks, popularity by position within an album, and collaboration pairs.</p>
+      <p class="code">MySQL · Node.js · Express — <a href="https://github.com/Alizea2/Spotify-Database-Explorer">Spotify-Database-Explorer</a></p>
+    </div>
+    <figure>
+      <table>
+        <thead><tr><th>Research question</th><th>SQL technique</th></tr></thead>
+        <tbody>
+          <tr><td>Which artists are outliers within their genre?</td><td>Z-scores over genre windows</td></tr>
+          <tr><td>Which tracks are extreme on four audio features at once?</td><td>Multi-feature outlier filter</td></tr>
+          <tr><td>How does popularity change through an album?</td><td>Window functions by track position</td></tr>
+          <tr><td>Which artists collaborate most, and does it help?</td><td>Self-join on track artists</td></tr>
+          <tr><td>Popularity by genre and mood, with subtotals</td><td>Grouped aggregation with rollup</td></tr>
+        </tbody>
+      </table>
+      <figcaption>Five of the eight research questions and the SQL each needed.</figcaption>
+    </figure>
+  </div>
+
+</section>
+<section class="chapter" id="all">
+  <div class="chapter-head"><span class="idx">02</span><h2>All projects</h2><p>Each card names the course it came from, the result worth knowing, and a link to the code.</p></div>
+
+
+  <div class="filters screen-only" role="group" aria-label="Filter projects">
+    <button type="button" id="f-all" data-f="all" aria-pressed="true">All<span>18</span></button>
+    <button type="button" id="f-ml" data-f="ml" aria-pressed="false">Machine learning and data<span>5</span></button>
+    <button type="button" id="f-audio" data-f="audio" aria-pressed="false">Audio and signal processing<span>8</span></button>
+    <button type="button" id="f-vision" data-f="vision" aria-pressed="false">Vision and graphics<span>3</span></button>
+    <button type="button" id="f-soft" data-f="soft" aria-pressed="false">Software engineering<span>2</span></button>
+  </div>
+
+  <div class="group" data-g="ml">
+    <h3>Machine learning and data <span>5 projects</span></h3>
+    <div class="cards">
+      <article class="card feature">
+        <div class="ctx">Final-year research project</div>
+        <h4>UrbanPulse</h4>
+        <p>Soundscape wellbeing app: five local models score how a place feels from audio, a photo and a voice note, shown on a community map.</p>
+        <div class="hl">19 models benchmarked · deterministic fusion · p95 5.54 s</div>
+        <div class="foot"><span class="tools">PyTorch · Hugging Face · Flask · React Native</span><a href="https://github.com/Alizea2/UrbanPulse_Final_Application_Version">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Natural Language Processing</div>
+        <h4>Fake News Detection</h4>
+        <p>Logistic regression, Naive Bayes and an LSTM compared on 23,000 FakeNewsNet headlines with TF-IDF and sequence features.</p>
+        <div class="hl">Best accuracy 84.6% vs a 75% majority baseline</div>
+        <div class="foot"><span class="tools">NLTK · scikit-learn · Keras</span><a href="https://github.com/Alizea2/Fake-News-Detection">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Databases and Advanced Data Techniques</div>
+        <h4>Spotify Database Explorer</h4>
+        <p>Normalised MySQL database of Spotify tracks with a web explorer built on CTEs, window functions and Z-scores.</p>
+        <div class="hl">114k tracks · 8 tables · read-only least-privilege user</div>
+        <div class="foot"><span class="tools">MySQL · Node.js · Express</span><a href="https://github.com/Alizea2/Spotify-Database-Explorer">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Programming with Data</div>
+        <h4>Musical Chatbot</h4>
+        <p>A music chatbot built in four stages, from fixed keywords to regex, JSON intents and NLTK preprocessing with mood detection.</p>
+        <div class="hl">Lemmatised word-overlap intent matching</div>
+        <div class="foot"><span class="tools">Python · NLTK · Jupyter</span><a href="https://github.com/Alizea2/Musical-Chatbot">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Object-Oriented Programming</div>
+        <h4>Temperature Viewer</h4>
+        <p>Terminal app that turns 40 years of hourly temperatures into yearly OHLC candlestick charts and a 2020 estimate per country.</p>
+        <div class="hl">1980–2019 hourly data · 28 European countries</div>
+        <div class="foot"><span class="tools">C++</span><a href="https://github.com/Alizea2/Temperature-Viewer">GitHub ↗</a></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="group" data-g="audio">
+    <h3>Audio and signal processing <span>8 projects</span></h3>
+    <div class="cards">
+      <article class="card">
+        <div class="ctx">Intelligent Signal Processing</div>
+        <h4>Airport Speech Recognition</h4>
+        <p>Offline speech recognition in three languages with audio preprocessing and word-error-rate evaluation.</p>
+        <div class="hl">WER: English 11.4% · Italian 15.7% · Spanish 19.5%</div>
+        <div class="foot"><span class="tools">Python · Vosk · jiwer</span><a href="https://github.com/Alizea2/ISP-Airport-Speech-Recognition">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Intelligent Signal Processing</div>
+        <h4>Lossless Audio Compression</h4>
+        <p>Codec from scratch with linear prediction, ZigZag and Rice coding into a custom format, verified byte for byte.</p>
+        <div class="hl">−29.5% on smooth audio; shows why Rice K must fit the data</div>
+        <div class="foot"><span class="tools">Python · NumPy</span><a href="https://github.com/Alizea2/ISP-Lossless-Audio-Compression">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Intelligent Signal Processing</div>
+        <h4>Audio Steganography</h4>
+        <p>Finds a message hidden above 18 kHz with FFT analysis and demodulation, then hides text with pseudo-random multi-bit LSB embedding.</p>
+        <div class="hl">Message in 126 samples (0.03% of audio), recovered exactly</div>
+        <div class="foot"><span class="tools">Python · SciPy · Jupyter</span><a href="https://github.com/Alizea2/ISP-Audio-Steganography">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Intelligent Signal Processing</div>
+        <h4>Film Format Checker</h4>
+        <p>Probes submitted films with ffprobe, lists every spec that fails, converts them to the required format and writes a report.</p>
+        <div class="hl">5 of 5 films non-compliant; all 5 pass after conversion</div>
+        <div class="foot"><span class="tools">Python · FFmpeg</span><a href="https://github.com/Alizea2/ISP-Film-Format-Checker">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Intelligent Signal Processing</div>
+        <h4>Audio Captcha and Voice Control</h4>
+        <p>A randomised audio captcha, real-time audio-feature visuals and a speech-controlled music visualiser in the browser.</p>
+        <div class="hl">Features: RMS, spectral centroid, rolloff, zero-crossing rate</div>
+        <div class="foot"><span class="tools">p5.js · Meyda · p5.speech</span><a href="https://github.com/Alizea2/ISP-Audio-Captcha-Voice-Control">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Intelligent Signal Processing</div>
+        <h4>Audio Effects App</h4>
+        <p>Browser effects workstation: low-pass, distortion, compressor and reverb in a chain, with live input and output spectrums and WAV recording.</p>
+        <div class="hl">4-effect chain · side-by-side FFT views</div>
+        <div class="foot"><span class="tools">p5.js · p5.sound</span><a href="https://github.com/Alizea2/ISP-Audio-Effects-App">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Introduction to Programming II</div>
+        <h4>Music Visualizer</h4>
+        <p>Eight visualisations driven by FFT frequency bands and amplitude, including a recursive fractal tree whose depth follows high-frequency energy.</p>
+        <div class="hl">8 real-time FFT visualisations</div>
+        <div class="foot"><span class="tools">p5.js · p5.sound</span><a href="https://github.com/Alizea2/Music-Visualizer">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Object-Oriented Programming</div>
+        <h4>OtoDecks</h4>
+        <p>Two-deck DJ application with playlists, drag and drop, speed and position control, panning and animated waveforms.</p>
+        <div class="hl">Two decks mixed through one audio source</div>
+        <div class="foot"><span class="tools">C++ · JUCE</span><a href="https://github.com/Alizea2/OtoDecks">GitHub ↗</a></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="group" data-g="vision">
+    <h3>Vision and graphics <span>3 projects</span></h3>
+    <div class="cards">
+      <article class="card">
+        <div class="ctx">Graphics Programming</div>
+        <h4>Webcam Image Processing</h4>
+        <p>Image pipeline on webcam snapshots: channel splits, Otsu thresholding, YCbCr and HSV conversion, face detection and face warps.</p>
+        <div class="hl">Otsu thresholds from the histogram · bilinear interpolation</div>
+        <div class="foot"><span class="tools">p5.js · objectdetect.js</span><a href="https://github.com/Alizea2/Webcam-Application">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Graphics Programming</div>
+        <h4>Snooker Table</h4>
+        <p>Browser snooker with a physics engine, three ball layouts, foul rules, collision sounds and a live game log.</p>
+        <div class="hl">Matter.js physics · 3 game modes</div>
+        <div class="foot"><span class="tools">p5.js · Matter.js</span><a href="https://github.com/Alizea2/Snooker-Table">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Introduction to Programming I</div>
+        <h4>Dexter's Lab</h4>
+        <p>A side-scrolling platformer with a following camera, collectables, patrolling enemies, lives and sound.</p>
+        <div class="hl">First programming project, all scenery drawn in code</div>
+        <div class="foot"><span class="tools">p5.js</span><a href="https://github.com/Alizea2/Dexters-Lab">GitHub ↗</a></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="group" data-g="soft">
+    <h3>Software engineering <span>2 projects</span></h3>
+    <div class="cards">
+      <article class="card">
+        <div class="ctx">Databases, Networks and the Web</div>
+        <h4>Event Manager</h4>
+        <p>Web app where organisers publish events and attendees book full-price and concession tickets, checked against what is left.</p>
+        <div class="hl">Server-rendered app on a SQLite schema</div>
+        <div class="foot"><span class="tools">Node.js · Express · EJS · SQLite</span><a href="https://github.com/Alizea2/Event-Manager">GitHub ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="ctx">Algorithms and Data Structures II</div>
+        <h4>Postfix Calculator</h4>
+        <p>Command-line Reverse Polish Notation calculator with variables, clear error messages and the stack shown after every line.</p>
+        <div class="hl">Stack evaluation · symbol table for A–Z</div>
+        <div class="foot"><span class="tools">JavaScript · Node.js</span><a href="https://github.com/Alizea2/Postfix-Calculator">GitHub ↗</a></div>
+      </article>
+    </div>
+  </div>
+
+</section>
+<nav class="pager" aria-label="Pages"><a href="research.html"><span>← Previous</span><b>Research: UrbanPulse</b></a><a href="stocktrace.html" style="text-align:right"><span>Next →</span><b>StockTrace</b></a></nav>
+<script>
+(function(){
+  var buttons=document.querySelectorAll('.filters button');
+  var groups=document.querySelectorAll('.group');
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-f');
+      buttons.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+      groups.forEach(function(g){g.hidden=!(f==='all'||g.getAttribute('data-g')===f);});
+    });
+  });
+})();
+</script>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>© 2026 Alizea Bakhtawar Arif · Islamabad, Pakistan</div>
+    <div><a href="https://github.com/Alizea2?tab=repositories">github.com/Alizea2</a> · <span>alizeaarif04@gmail.com</span></div>
+  </div>
+</footer>
+</body>
+</html>
